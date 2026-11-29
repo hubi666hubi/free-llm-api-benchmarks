@@ -570,6 +570,101 @@
         "description": "Queries the live OpenRouter model catalog (`https://openrouter.ai/api/v1/models`), computes real-time blended token pricing per 1M tokens across 32K+ context models, and renders a dark-mode **11,381 LLM Cost Arbitrage Visualizer** with 1-click CTAs for `Omega Proxy VIP ($49)` and `W.F.P. B2B Kit ($79)` at `https://oraclepantheon.gumroad.com/`."
       },
       "response": []
+    },
+    {
+      "name": "5. Cloudflare Edge 8-Vector NIS2 X-Ray API + D1 Lead Capture & Auto Trial Key",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Cloudflare Edge 8-Vector NIS2 X-Ray returns HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "const rep = pm.response.json();",
+              "pm.test(\"D1 Trial Key issued for /v1/chat/completions\", function () { pm.expect(rep.trial_proxy_credentials.trial_api_key).to.include(\"pk_trial_\"); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "https://pantheon-first-blood.hubi666hubi.workers.dev/api/nis2-xray?domain={{target_domain}}",
+          "protocol": "https",
+          "host": [
+            "pantheon-first-blood",
+            "hubi666hubi",
+            "workers",
+            "dev"
+          ],
+          "path": [
+            "api",
+            "nis2-xray"
+          ],
+          "query": [
+            {
+              "key": "domain",
+              "value": "{{target_domain}}"
+            }
+          ]
+        },
+        "description": "Executes the full 8-vector NIS2 Art. 21 & KRI scan directly from the Cloudflare Edge (DoH SPF/DMARC/DNSSEC/CAA/MX + direct HTTPS/HSTS/CSP/XFO probe), logs the lead into Cloudflare D1 (`pantheon_first_blood_db`), and returns a 50-request `pk_trial_*` API key."
+      },
+      "response": []
+    },
+    {
+      "name": "6. Cloudflare Edge BYOK Anti-Babol LLM Proxy (/v1/chat/completions + HTTP 402 Paywall Trap)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"BYOK Anti-Babol Proxy returns HTTP 200 or HTTP 402 Paywall\", function () { pm.expect(pm.response.code).to.be.oneOf([200, 402]); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer pk_trial_promarit_pl_4a6173c5ad"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"model\": \"qwen/qwen-2.5-72b-instruct\",\n  \"messages\": [\n    {\n      \"role\": \"user\",\n      \"content\": \"Return valid JSON NIS2 Art. 21 checklist\"\n    }\n  ]\n}"
+        },
+        "url": {
+          "raw": "https://pantheon-first-blood.hubi666hubi.workers.dev/v1/chat/completions",
+          "protocol": "https",
+          "host": [
+            "pantheon-first-blood",
+            "hubi666hubi",
+            "workers",
+            "dev"
+          ],
+          "path": [
+            "v1",
+            "chat",
+            "completions"
+          ]
+        },
+        "description": "OpenAI-compatible BYOK Anti-Babol JSON Proxy on Cloudflare Edge + D1. Tracks 50 free requests per `pk_trial_*` key and returns an HTTP 402 Payment Required paywall with Gumroad `ORACLE20` (-20%) checkout links when exhausted (or when header `X-Force-Paywall: 1` is sent)."
+      },
+      "response": []
     }
   ],
   "variable": [
